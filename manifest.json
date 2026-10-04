@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "한양사이버대 - HYCU 도우미",
+  "version": "1.4",
+  "description": "시험 일정 캘린더 변환 및 성적 확인 바로가기 기능을 제공합니다.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.qrserver.com/*",
+    "https://lms.hycu.ac.kr/*",
+    "https://tmpfiles.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  }
+}

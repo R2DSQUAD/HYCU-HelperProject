@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-root">
+    <!-- 상단 고정 뒤로가기 버튼 -->
+    <button id="topBackBtn" class="top-back-btn" aria-label="뒤로가기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor" />
+      </svg>
+    </button>
+    
+    <!-- 상단 고정 홈 버튼 -->
+    <button id="topHomeBtn" class="top-home-btn" aria-label="홈으로">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <div id="view-main" class="view active">
+      <h3 class="toss-title">HYCU 도우미</h3>
+
+      <div class="menu-list">
+        <button class="menu-btn" id="goHycu">
+          <div class="menu-btn-content">
+            <span class="menu-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M12 2l-10 6v14h20V8Z"/><path d="M12 22V12"/><path d="M7 22v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/></svg></span>
+            <span class="menu-text">HYCU 강의실 이동</span>
+          </div>
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+
+        <button class="menu-btn" id="goCalendar">
+          <div class="menu-btn-content">
+            <span class="menu-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span class="menu-text">시험 일정 캘린더</span>
+          </div>
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+
+        <button class="menu-btn" id="goExamScore">
+          <div class="menu-btn-content">
+            <span class="menu-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            <span class="menu-text">시험 점수 확인</span>
+          </div>
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+
+        <button class="menu-btn" id="goCourseActivities">
+          <div class="menu-btn-content">
+            <span class="menu-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+            <span class="menu-text">과목별 활동 확인</span>
+            <span id="activitiesPendingBadge" class="menu-alert-badge" style="display:none;">0</span>
+          </div>
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="view-loading" class="view">
+      <h3 class="toss-title">데이터 분석 중</h3>
+      <div class="loading-container">
+        <p class="loading-text">강의실 정보를 읽고 있습니다...</p>
+        <div id="loading-spinner" class="spinner" aria-hidden="true">
+          <svg viewBox="0 0 66 66">
+            <circle class="bg" cx="33" cy="33" r="28"></circle>
+            <circle class="arc" cx="33" cy="33" r="28"></circle>
+          </svg>
+        </div>
+
+        <div id="load-fail">
+          <div class="fail-text">데이터를 불러오지 못했습니다.</div>
+          <div class="fail-sub">페이지가 열려 있는지,<br>로그인 상태인지 확인하고<br>재시도 해주세요.</div>
+          <button id="retryBtn" class="toss-btn toss-btn-primary">재시도</button>
+          <button id="failBackBtn" class="toss-btn toss-btn-secondary">뒤로 가기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-calendar" class="view">
+      <h3 class="toss-title">시험 일정 목록</h3>
+
+      <div class="calendar-controls">
+        <div class="view-toggle-pill">
+          <button id="btnViewList" class="toggle-pill-btn active">리스트</button>
+          <button id="btnViewCalendar" class="toggle-pill-btn">달력</button>
+        </div>
+      </div>
+
+      <div class="month-controls">
+        <button id="prevMonthBtn" class="month-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="monthLabel" class="month-label">&nbsp;</div>
+        <button id="nextMonthBtn" class="month-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div id="calendar-list-view">
+        <ul id="calendar-list"></ul>
+      </div>
+      <div id="calendar-grid-view" style="display:none;">
+        <div id="calendar-grid" class="calendar-grid-container"></div>
+        <div id="calendar-day-events" class="calendar-day-events-container"></div>
+      </div>
+
+      <div id="qrSection" class="qr-section" style="display:none;">
+        <div class="qr-progress-container">
+          <div class="qr-progress-header">
+            <span id="qrStatus" class="qr-status">임시 링크를 생성하는 중입니다...</span>
+            <span id="qrProgressText" class="qr-progress-text" style="display:none;">0%</span>
+          </div>
+          <div id="qrProgressWrap" class="qr-progress-wrap" style="display:none;">
+            <div id="qrProgressBar" class="qr-progress-bar"></div>
+          </div>
+        </div>
+
+        <img id="qrcode-image" alt="캘린더 링크 QR 코드" style="display:none;" />
+        
+        <div class="action-buttons" style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+          <button class="toss-btn toss-btn-secondary" id="qrCopyLinkBtn" style="display:none; width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>링크 복사</span>
+          </button>
+          
+          <button class="toss-btn toss-btn-primary" id="downloadIcs" style="width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>캘린더 파일 저장</span>
+          </button>
+        </div>
+        
+        <div id="qrPlatformActions" class="qr-platform-actions" style="display:none;">
+          <a id="iosOpenLink" class="qr-action-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">iOS에서 열기</a>
+          <a id="androidOpenLink" class="qr-action-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Android에서 열기</a>
+        </div>
+        
+        <div class="qr-note-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e67700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="qr-note-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <div class="qr-note-content">
+            <p class="qr-note-title">iOS 사용자 주의사항</p>
+            <p class="qr-note-desc">카메라로 스캔 시 <b>구독형 캘린더</b>로 인식될 수 있습니다. 반드시 복사한 링크를 <b>사파리(또는 크롬)에 붙여넣기</b> 해주세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-score" class="view">
+      <h3 class="toss-title">시험 점수 확인</h3>
+      <div id="score-list"></div>
+    </div>
+
+    <div id="view-activities" class="view">
+      <h3 class="toss-title">과목별 활동 확인</h3>
+      <div id="activities-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>
